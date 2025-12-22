@@ -1,0 +1,92 @@
+<!-- Cart Search Sidebar (Drawer) Moderno -->
+<div id="cart-sidebar" class="fixed inset-0 z-[60] pointer-events-none sticky-cart" aria-labelledby="slide-over-title"
+    role="dialog" aria-modal="true">
+    <!-- Overlay de fondo con Blur (Glassmorphism) -->
+    <div id="cart-backdrop" onclick="window.StoreCart.toggle()"
+        class="absolute inset-0 bg-black/30 backdrop-blur-sm transition-opacity opacity-0 pointer-events-none duration-500 ease-in-out cursor-pointer"
+        aria-hidden="true"></div>
+
+    <div class="fixed inset-y-0 right-0 max-w-full flex">
+        <!-- Panel del Carrito -->
+        <div id="cart-panel"
+            class="w-screen max-w-md transform translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] bg-white shadow-2xl flex flex-col h-full border-l border-white/50">
+
+            <!-- Encabezado Elegante -->
+            <div
+                class="flex items-center justify-between px-6 py-8 border-b border-gray-100 bg-white/80 backdrop-blur-md z-10">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-800 font-montserrat tracking-tight" id="slide-over-title">
+                        Tu Bolsa
+                    </h2>
+                    <p class="text-xs text-gray-400 mt-1 font-inter tracking-wide uppercase">
+                        Review your items
+                        <span id="cart-sidebar-count" class="text-[#351A81] font-bold ml-1">(0)</span>
+                    </p>
+                </div>
+
+                <button type="button" onclick="window.StoreCart.toggle()"
+                    class="group p-2 rounded-full hover:bg-gray-50 transition-colors focus:outline-none">
+                    <span class="sr-only">Cerrar panel</span>
+                    <svg class="h-6 w-6 text-gray-400 group-hover:text-slate-600 transition-colors"
+                        xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Cuerpo (Lista de Productos) con scroll suave -->
+            <div class="flex-1 overflow-y-auto px-6 py-6 bg-gray-50/50">
+                <div id="cart-items-container" class="space-y-6">
+                    <!-- Los items se inyectan con JS -->
+
+                    <!-- Estado Vacío Elegante -->
+                    <div id="cart-empty-state"
+                        class="hidden h-full flex flex-col items-center justify-center text-center space-y-6 opacity-60">
+                        <div class="bg-gray-100 p-6 rounded-full">
+                            <svg class="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                    d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-slate-600 font-medium font-montserrat text-lg">Tu bolsa está vacía</p>
+                            <p class="text-gray-400 text-sm mt-2 font-inter max-w-[200px] mx-auto">Parece que aún no has
+                                descubierto nuestros productos.</p>
+                        </div>
+                        <button onclick="window.StoreCart.toggle()"
+                            class="text-[#351A81] font-semibold text-sm hover:underline tracking-wide underline-offset-4">
+                            Empezar a comprar
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Footer con Diseño Premium -->
+            <div class="border-t border-gray-100 bg-white px-6 py-8 shadow-[0_-10px_40px_-15px_rgba(0,0,0,0.05)] z-10">
+                <div class="flex justify-between items-end mb-6">
+                    <p class="text-sm font-medium text-gray-500 font-inter">Subtotal Estimado</p>
+                    <div class="text-right">
+                        <p id="cart-total" class="text-3xl font-bold text-slate-800 font-montserrat tracking-tight">S/
+                            0.00</p>
+                        <p class="text-[10px] text-gray-400 mt-1">Impuestos incluidos</p>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <a href="#" onclick="alert('Checkout en desarrollo...')"
+                        class="flex items-center justify-center w-full rounded-2xl bg-[#351A81] px-6 py-4 text-sm font-bold text-white shadow-lg shadow-purple-900/20 hover:bg-[#2a1366] hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 font-montserrat tracking-widest uppercase">
+                        Proceder al Pago
+                    </a>
+
+                    <button type="button" onclick="window.StoreCart.toggle()"
+                        class="w-full text-center text-xs font-semibold text-gray-500 hover:text-slate-800 transition-colors uppercase tracking-wider py-2">
+                        Continuar Comprando
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,55 @@
+<div class="flex flex-col lg:flex-row gap-8 w-full">
+
+    <!-- SIDEBAR DE FILTROS (Izquierda) -->
+    <aside class="w-full lg:w-1/4 space-y-8">
+
+        <!-- Filtro Categorías -->
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+            <h3 class="font-montserrat font-bold text-gray-900 mb-4 border-b border-gray-100 pb-2">
+                Categorías
+            </h3>
+            <div id="category-filters" class="space-y-2">
+                <!-- Se llenará dinámicamente con JS -->
+                <div class="animate-pulse space-y-2">
+                    <div class="h-4 bg-gray-200 rounded w-3/4"></div>
+                    <div class="h-4 bg-gray-200 rounded w-1/2"></div>
+                    <div class="h-4 bg-gray-200 rounded w-2/3"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filtro Precio -->
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+            <h3 class="font-montserrat font-bold text-gray-900 mb-4 border-b border-gray-100 pb-2">
+                Rango de Precio
+            </h3>
+            <div class="space-y-4">
+                <input type="range" id="price-range" min="0" max="20000" step="10"
+                    class="w-full accent-[#351A81] cursor-pointer">
+                <div class="flex justify-between text-sm font-inter text-gray-600">
+                    <span>S/ 0</span>
+                    <span id="price-display" class="font-bold text-[#351A81]">S/ Max</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- GRID DE PRODUCTOS (Derecha) -->
+    <div class="w-full lg:w-3/4">
+        <!-- Reutilizamos el ID product-grid para que la lógica de renderizado funcione igual -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 min-h-[500px]">
+            <!-- Loader -->
+            <div class="col-span-full flex flex-col justify-center items-center h-64 text-gray-400">
+                <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#351A81] mb-4"></div>
+                <p>Cargando productos...</p>
+            </div>
+        </div>
+
+        <!-- Mensaje de "Sin resultados" (Oculto por defecto) -->
+        <div id="no-results" class="hidden text-center py-12">
+            <p class="text-xl text-gray-400 font-bold mb-2">No encontramos productos con esos filtros.</p>
+            <button id="clear-filters" class="text-[#351A81] underline hover:text-purple-700">Limpiar Filtros</button>
+        </div>
+    </div>
+
+</div>
