@@ -1,8 +1,12 @@
+/**
+ * Component Loader
+ */
+
 window.ComponentLoader = {
     async loadComponent(targetId, filePath) {
         const targetElement = document.getElementById(targetId);
         if (!targetElement) {
-            console.error(`[ComponentLoader] Container #${targetId} not found.`);
+            console.error(`Container #${targetId} not found.`);
             return;
         }
 
@@ -13,12 +17,14 @@ window.ComponentLoader = {
             const htmlContent = await response.text();
             targetElement.innerHTML = htmlContent;
 
-            // Dispatch Event
             if (targetId === 'navbar-root') {
                 document.dispatchEvent(new Event('HeaderLoaded'));
             }
+            if (targetId === 'hero-root') {
+                document.dispatchEvent(new Event('HeroLoaded'));
+            }
         } catch (error) {
-            console.error(`[ComponentLoader] Failed to load ${filePath}:`, error);
+            console.error(`Failed to load ${filePath}:`, error);
         }
     }
 };
@@ -26,4 +32,5 @@ window.ComponentLoader = {
 document.addEventListener('DOMContentLoaded', () => {
     window.ComponentLoader.loadComponent('navbar-root', './src/components/header.html');
     window.ComponentLoader.loadComponent('footer-root', './src/components/footer.html');
+    window.ComponentLoader.loadComponent('whatsapp-root', './src/components/whatsapp-float.html');
 });

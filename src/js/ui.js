@@ -1,45 +1,35 @@
 /**
- * Módulo de Interfaz de Usuario (UI)
- * Se encarga de manipular el DOM y renderizar elementos visuales.
+ * UI Module - DOM Manipulation and Rendering
  */
+
 window.StoreUI = {
     cardTemplate: null,
+    detailTemplate: null,
 
-    /**
-     * Carga la plantilla HTML de la tarjeta una sola vez.
-     */
     async init() {
-        // Cargar Template Tarjeta
         if (!this.cardTemplate) {
             const resp = await fetch('./src/components/card.html');
             if (resp.ok) this.cardTemplate = await resp.text();
         }
-        // Cargar Template Detalle (Nuevo)
         if (!this.detailTemplate) {
             const resp = await fetch('./src/components/product_detail.html');
             if (resp.ok) this.detailTemplate = await resp.text();
         }
     },
 
-    /**
-     * Renderiza una lista de productos en el grid.
-     * @param {Array} products - Lista de productos a mostrar.
-     */
     renderGrid(products) {
         const gridContainer = document.getElementById('product-grid');
         const noResults = document.getElementById('no-results');
 
         if (!gridContainer) return;
 
-        gridContainer.innerHTML = ''; // Limpiar grid
+        gridContainer.innerHTML = '';
 
-        // Manejo de estado vacío
         if (products.length === 0) {
             if (noResults) noResults.classList.remove('hidden');
         } else {
             if (noResults) noResults.classList.add('hidden');
 
-            // Renderizar cada producto
             products.forEach(product => {
                 const cardHTML = this.fillCardTemplate(product);
                 gridContainer.insertAdjacentHTML('beforeend', cardHTML);
@@ -47,23 +37,17 @@ window.StoreUI = {
         }
     },
 
-    /**
-     * Rellena la plantilla con datos.
-     */
     fillCardTemplate(product) {
         if (!this.cardTemplate) return '';
-        let html = this.cardTemplate;
-        html = html.replace(/{{name}}/g, product.name);
-        html = html.replace(/{{category}}/g, product.category);
-        html = html.replace(/{{price}}/g, product.price.toFixed(2));
-        html = html.replace(/{{image}}/g, product.image);
-        html = html.replace(/{{id}}/g, product.id);
-        return html;
+
+        return this.cardTemplate
+            .replace(/{{name}}/g, product.name)
+            .replace(/{{category}}/g, product.category)
+            .replace(/{{price}}/g, product.price.toFixed(2))
+            .replace(/{{image}}/g, product.image)
+            .replace(/{{id}}/g, product.id);
     },
 
-    /**
-     * Muestra el botón de "Ver más" si es necesario.
-     */
     renderViewMoreButton(container) {
         if (document.getElementById('view-more-btn')) return;
 
@@ -77,9 +61,6 @@ window.StoreUI = {
         container.insertAdjacentHTML('beforeend', buttonHTML);
     },
 
-    /**
-     * Genera los checkboxes de categorías dinámicamente.
-     */
     renderCategories(categories) {
         const container = document.getElementById('category-filters');
         if (!container) return;
@@ -92,29 +73,22 @@ window.StoreUI = {
         `).join('');
     },
 
-    /**
-     * Renderiza el detalle completo de un producto.
-     */
     renderProductDetail(product) {
         const container = document.getElementById('product-detail-root');
         if (!container || !this.detailTemplate) return;
 
-        let html = this.detailTemplate;
-        // Reemplazo simple
-        html = html.replace(/{{name}}/g, product.name);
-        html = html.replace(/{{category}}/g, product.category);
-        html = html.replace(/{{price}}/g, product.price.toFixed(2));
-        html = html.replace(/{{image}}/g, product.image);
-        html = html.replace(/{{description}}/g, product.description);
-        html = html.replace(/{{id}}/g, product.id);
+        const html = this.detailTemplate
+            .replace(/{{name}}/g, product.name)
+            .replace(/{{category}}/g, product.category)
+            .replace(/{{price}}/g, product.price.toFixed(2))
+            .replace(/{{image}}/g, product.image)
+            .replace(/{{description}}/g, product.description)
+            .replace(/{{id}}/g, product.id);
 
         container.innerHTML = html;
-        document.title = `${product.name} - Softech Peru`; // SEO Título
+        document.title = `${product.name} - Computron`;
     },
 
-    /**
-     * Renderiza la lista de productos relacionados.
-     */
     renderRelatedProducts(products) {
         const container = document.getElementById('related-products-grid');
         if (!container || !this.cardTemplate) return;

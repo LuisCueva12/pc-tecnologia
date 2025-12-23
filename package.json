@@ -1,14 +1,21 @@
 {
-  "name": "tienda",
+  "name": "computron-catalogo",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Catálogo Digital Computron - Demo Académica por Softech Peru",
+  "main": "index.html",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "npx tailwindcss -i ./src/input.css -o ./dist/output.css --watch",
+    "build": "npx tailwindcss -i ./src/input.css -o ./dist/output.css --minify",
+    "test": "echo \"No tests configured\""
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": [
+    "ecommerce",
+    "catalogo",
+    "tailwindcss",
+    "spa"
+  ],
+  "author": "Softech Peru",
+  "license": "MIT",
   "dependencies": {
     "@tailwindcss/cli": "^4.1.18",
     "tailwindcss": "^4.1.18"

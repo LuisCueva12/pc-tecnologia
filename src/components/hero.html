@@ -1,21 +1,59 @@
-<section class="relative bg-black py-24 sm:py-32 overflow-hidden">
-    <div class="absolute inset-x-0 -top-40 -z-10 transform-gpu overflow-hidden blur-3xl sm:-top-80">
-        <div class="relative left-[calc(50%-11rem)] aspect-[1155/678] w-[36.125rem] -translate-x-1/2 rotate-[30deg] bg-gradient-to-tr from-[#351A81] to-[#9089fc] opacity-30 sm:left-[calc(50%-30rem)] sm:w-[72.1875rem]"
-            style="clip-path: polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)">
+<div id="default-carousel" class="relative w-full" data-carousel="slide">
+    <div class="relative h-[400px] sm:h-[500px] md:h-[600px] overflow-hidden">
+
+        <div class="duration-700 ease-in-out" data-carousel-item="active">
+            <img src="./src/assets/images/banner.jpg"
+                class="absolute block w-full h-full object-cover -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2"
+                alt="Banner 1">
+        </div>
+
+        <div class="hidden duration-700 ease-in-out" data-carousel-item>
+            <img src="./src/assets/images/banner2.jpg"
+                class="absolute block w-full h-full object-cover -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2"
+                alt="Banner 2">
+        </div>
+
+        <div class="hidden duration-700 ease-in-out" data-carousel-item>
+            <img src="./src/assets/images/banner3.jpg"
+                class="absolute block w-full h-full object-cover -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2"
+                alt="Banner 3">
         </div>
     </div>
-    <div class="mx-auto max-w-7xl px-6 lg:px-8 text-center">
-        <h1 class="text-4xl font-bold tracking-tight text-white sm:text-6xl mb-6 font-montserrat">
-            Potencia Tu Mundo con <span style="color: #6d4aff;">Computron</span>
-        </h1>
-        <p class="mt-6 text-lg leading-8 text-gray-300 max-w-2xl mx-auto font-inter">
-            La mejor tecnología, al alcance de un click. Siente la diferencia del alto rendimiento.
-        </p>
-        <div class="mt-10 flex items-center justify-center gap-x-6">
-            <a href="#product-grid"
-                class="rounded-md bg-[#351A81] px-6 py-3 text-lg font-semibold text-white shadow-sm hover:bg-[#4a24b3] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-600 transition-all">
-                Explorar Catálogo
-            </a>
-        </div>
+
+    <div class="absolute z-30 flex -translate-x-1/2 bottom-5 left-1/2 space-x-3 rtl:space-x-reverse">
+        <button type="button" class="w-3 h-3 rounded-full bg-white" aria-current="true" aria-label="Slide 1"
+            data-carousel-slide-to="0"></button>
+        <button type="button" class="w-3 h-3 rounded-full bg-white/50" aria-current="false" aria-label="Slide 2"
+            data-carousel-slide-to="1"></button>
+        <button type="button" class="w-3 h-3 rounded-full bg-white/50" aria-current="false" aria-label="Slide 3"
+            data-carousel-slide-to="2"></button>
     </div>
-</section>
+
+    <button type="button"
+        class="absolute top-0 left-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none"
+        data-carousel-prev>
+        <span
+            class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/30 group-hover:bg-white/50 group-focus:ring-4 group-focus:ring-white group-focus:outline-none">
+            <svg class="w-5 h-5 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                fill="none" viewBox="0 0 24 24">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="m15 19-7-7 7-7" />
+            </svg>
+            <span class="sr-only">Previous</span>
+        </span>
+    </button>
+
+    <button type="button"
+        class="absolute top-0 right-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none"
+        data-carousel-next>
+        <span
+            class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/30 group-hover:bg-white/50 group-focus:ring-4 group-focus:ring-white group-focus:outline-none">
+            <svg class="w-5 h-5 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                fill="none" viewBox="0 0 24 24">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="m9 5 7 7-7 7" />
+            </svg>
+            <span class="sr-only">Next</span>
+        </span>
+    </button>
+</div>

@@ -1,7 +1,7 @@
 /**
- * Módulo de Carrito de Compras
- * Gestiona el estado del carrito usando LocalStorage.
+ * Shopping Cart Module
  */
+
 window.StoreCart = {
     items: [],
     isLoading: false,
@@ -30,8 +30,6 @@ window.StoreCart = {
 
         if (window.StoreToast) {
             window.StoreToast.success('Producto agregado correctamente');
-        } else {
-            console.log(`Producto ${productId} agregado.`);
         }
     },
 
@@ -57,184 +55,209 @@ window.StoreCart = {
         if (this.isLoading) return;
 
         let sidebar = document.getElementById('cart-sidebar');
-        // Simple check: exists and has the container
-        const isBroken = sidebar && !document.getElementById('cart-items-container');
 
-        if (!sidebar || isBroken) {
-            this.isLoading = true;
-            try {
-                if (sidebar) sidebar.remove();
-
-                const success = await this.loadSidebar();
-                if (!success) return;
-
-                // Tiny yield to allow paint
-                await new Promise(r => setTimeout(r, 50));
-
-                sidebar = document.getElementById('cart-sidebar');
-                if (!sidebar) return;
-            } finally {
-                this.isLoading = false;
-            }
+        if (!sidebar) {
+            await this.createSidebar();
+            sidebar = document.getElementById('cart-sidebar');
         }
 
-        const backdrop = document.getElementById('cart-backdrop');
-        const panel = document.getElementById('cart-panel');
-        if (!backdrop || !panel) return;
+        const isOpen = sidebar.classList.contains('translate-x-0');
 
-        if (sidebar.classList.contains('pointer-events-none')) {
-            // OPEN
-            sidebar.classList.remove('pointer-events-none');
-            backdrop.classList.remove('pointer-events-none', 'opacity-0');
-            backdrop.classList.add('opacity-100');
-            panel.classList.remove('translate-x-full');
-            document.body.style.overflow = 'hidden';
-            this.render();
+        if (isOpen) {
+            this.close();
         } else {
-            // CLOSE
-            sidebar.classList.add('pointer-events-none');
-            backdrop.classList.remove('opacity-100');
-            backdrop.classList.add('opacity-0', 'pointer-events-none');
-            panel.classList.add('translate-x-full');
-            document.body.style.overflow = '';
+            this.open();
         }
     },
 
-    async loadSidebar() {
-        try {
-            // Cache busting to ensure fresh load
-            const resp = await fetch(`./src/components/cart_sidebar.html?v=${Date.now()}`);
-            if (resp.ok) {
-                const html = await resp.text();
-                document.body.insertAdjacentHTML('beforeend', html);
-                console.log("Cart Sidebar loaded.");
-                return true;
-            }
-            return false;
-        } catch (e) {
-            console.error("Error loading sidebar:", e);
-            return false;
+    async createSidebar() {
+        this.isLoading = true;
+
+        const response = await fetch('./src/components/cart_sidebar.html');
+        const html = await response.text();
+
+        const tempDiv = document.createElement('div');
+        tempDiv.innerHTML = html;
+        document.body.appendChild(tempDiv.firstElementChild);
+
+        this.isLoading = false;
+        this.renderItems();
+    },
+
+    open() {
+        const sidebar = document.getElementById('cart-sidebar');
+        const overlay = document.getElementById('cart-overlay');
+
+        if (sidebar && overlay) {
+            this.renderItems();
+            overlay.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                overlay.classList.remove('opacity-0');
+                sidebar.classList.remove('translate-x-full');
+                sidebar.classList.add('translate-x-0');
+            });
         }
     },
 
-    render() {
+    close() {
+        const sidebar = document.getElementById('cart-sidebar');
+        const overlay = document.getElementById('cart-overlay');
+
+        if (sidebar && overlay) {
+            overlay.classList.add('opacity-0');
+            sidebar.classList.remove('translate-x-0');
+            sidebar.classList.add('translate-x-full');
+
+            setTimeout(() => {
+                overlay.classList.add('hidden');
+            }, 300);
+        }
+    },
+
+    renderItems() {
         const container = document.getElementById('cart-items-container');
         const emptyState = document.getElementById('cart-empty-state');
-        const totalEl = document.getElementById('cart-total');
-        const countEl = document.getElementById('cart-sidebar-count');
+        const footer = document.getElementById('cart-footer');
 
-        if (!container || !totalEl || !countEl || !emptyState) {
-            // Silent return to avoid logs if called prematurely
-            return;
-        }
-
-        container.innerHTML = '';
-        container.appendChild(emptyState);
+        if (!container) return;
 
         if (this.items.length === 0) {
-            emptyState.classList.remove('hidden');
-            emptyState.classList.add('flex');
-            totalEl.textContent = 'S/ 0.00';
-            countEl.textContent = '(0)';
+            container.classList.add('hidden');
+            if (emptyState) emptyState.classList.remove('hidden');
+            if (footer) footer.classList.add('hidden');
             return;
         }
 
-        emptyState.classList.add('hidden');
-        emptyState.classList.remove('flex');
+        container.classList.remove('hidden');
+        if (emptyState) emptyState.classList.add('hidden');
+        if (footer) footer.classList.remove('hidden');
 
-        let total = 0;
-        let totalItems = 0;
-        const productsDB = window.allProducts || [];
+        const productsData = window.allProducts || [];
+        let html = '';
+        let subtotal = 0;
 
-        this.items.forEach(item => {
-            const product = productsDB.find(p => p.id === item.id);
+        this.items.forEach(cartItem => {
+            const product = productsData.find(p => p.id === cartItem.id);
             if (!product) return;
 
-            const itemTotal = product.price * item.quantity;
-            total += itemTotal;
-            totalItems += item.quantity;
+            const itemTotal = product.price * cartItem.quantity;
+            subtotal += itemTotal;
 
-            const html = `
-                <div class="flex p-4 bg-white rounded-xl shadow-sm border border-gray-100/50 hover:shadow-md transition-shadow duration-300">
-                    <div class="h-24 w-24 flex-shrink-0 overflow-hidden rounded-lg bg-gray-50 border border-gray-100 flex items-center justify-center">
-                        <img src="${product.image}" alt="${product.name}" class="h-auto w-auto max-h-full max-w-full object-contain p-2 mix-blend-multiply">
-                    </div>
-                    <div class="ml-5 flex flex-1 flex-col justify-between">
-                        <div>
-                            <div class="flex justify-between items-start">
-                                <h3 class="text-sm font-bold font-montserrat text-slate-800 line-clamp-2 pr-4">
-                                    <a href="producto.html?id=${product.id}">${product.name}</a>
-                                </h3>
-                                <p class="text-sm font-bold text-[#351A81] whitespace-nowrap">S/ ${itemTotal.toFixed(2)}</p>
-                            </div>
-                            <p class="mt-1 text-[10px] text-gray-400 uppercase tracking-widest font-medium">${product.category}</p>
-                        </div>
-                        <div class="flex items-end justify-between mt-3">
-                            <div class="flex items-center gap-3 bg-gray-50 rounded-full px-3 py-1 border border-gray-100">
-                                <button onclick="window.StoreCart.updateQuantity(${item.id}, -1)" class="w-5 h-5 flex items-center justify-center text-gray-400 hover:text-[#351A81] transition-colors pb-0.5">
-                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M20 12H4"/></svg>
-                                </button>
-                                <span class="text-xs font-bold text-slate-700 w-4 text-center font-inter">${item.quantity}</span>
-                                <button onclick="window.StoreCart.updateQuantity(${item.id}, 1)" class="w-5 h-5 flex items-center justify-center text-gray-400 hover:text-[#351A81] transition-colors pb-0.5">
-                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
-                                </button>
-                            </div>
-                            <button type="button" onclick="window.StoreCart.remove(${item.id})" 
-                                class="text-[10px] font-semibold text-gray-400 hover:text-red-500 transition-colors uppercase tracking-wider flex items-center gap-1 group">
-                                <svg class="w-3.5 h-3.5 group-hover:stroke-red-500 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-                                <span class="group-hover:underline decoration-red-500/30 underline-offset-2">Remover</span>
+            html += `
+                <div class="flex gap-4 p-4 border-b border-gray-200">
+                    <img src="${product.image}" alt="${product.name}" class="w-20 h-20 object-cover rounded">
+                    <div class="flex-1">
+                        <h4 class="font-semibold text-gray-900 text-sm">${product.name}</h4>
+                        <p class="text-xs text-gray-500">${product.category}</p>
+                        <div class="flex items-center gap-2 mt-2">
+                            <button onclick="window.StoreCart.updateQuantity(${product.id}, ${cartItem.quantity - 1})" 
+                                    class="w-6 h-6 flex items-center justify-center bg-gray-200 rounded hover:bg-gray-300">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"/>
+                                </svg>
+                            </button>
+                            <span class="text-sm font-medium w-8 text-center">${cartItem.quantity}</span>
+                            <button onclick="window.StoreCart.updateQuantity(${product.id}, ${cartItem.quantity + 1})" 
+                                    class="w-6 h-6 flex items-center justify-center bg-gray-200 rounded hover:bg-gray-300">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                                </svg>
                             </button>
                         </div>
                     </div>
+                    <div class="text-right">
+                        <p class="font-bold text-[#351A81]">S/ ${itemTotal.toFixed(2)}</p>
+                        <button onclick="window.StoreCart.remove(${product.id})" 
+                                class="text-red-500 hover:text-red-700 text-xs mt-2">
+                            Eliminar
+                        </button>
+                    </div>
                 </div>
             `;
-            container.insertAdjacentHTML('beforeend', html);
         });
 
-        totalEl.textContent = `S/ ${total.toFixed(2)}`;
-        countEl.textContent = `(${totalItems})`;
+        container.innerHTML = html;
+
+        const subtotalEl = document.getElementById('cart-subtotal');
+        const totalEl = document.getElementById('cart-total');
+        if (subtotalEl) subtotalEl.textContent = `S/ ${subtotal.toFixed(2)}`;
+        if (totalEl) totalEl.textContent = `S/ ${subtotal.toFixed(2)}`;
     },
 
-    updateQuantity(id, delta) {
-        const item = this.items.find(i => i.id === id);
+    updateQuantity(productId, newQuantity) {
+        if (newQuantity <= 0) {
+            this.remove(productId);
+            return;
+        }
+
+        const item = this.items.find(i => i.id === productId);
         if (item) {
-            item.quantity += delta;
-            if (item.quantity <= 0) {
-                this.remove(id);
-                return;
-            }
+            item.quantity = newQuantity;
             this.save();
             this.updateBadge();
-            this.render();
+            this.renderItems();
         }
     },
 
-    remove(id) {
-        this.items = this.items.filter(i => i.id !== id);
+    remove(productId) {
+        this.items = this.items.filter(item => item.id !== productId);
         this.save();
         this.updateBadge();
-        this.render();
+        this.renderItems();
 
         if (window.StoreToast) {
             window.StoreToast.error('Producto eliminado');
         }
     },
 
+    clear() {
+        this.items = [];
+        this.save();
+        this.updateBadge();
+        this.renderItems();
+    },
+
     animateBadge() {
         const badge = document.getElementById('cart-count');
         if (badge) {
             badge.classList.add('scale-125');
-            setTimeout(() => badge.classList.remove('scale-125'), 200);
+            setTimeout(() => badge.classList.remove('scale-125'), 300);
+        }
+    },
+
+    checkout() {
+        if (this.items.length === 0) {
+            if (window.StoreToast) {
+                window.StoreToast.error('El carrito está vacío');
+            }
+            return;
+        }
+
+        const productsData = window.allProducts || [];
+        let total = 0;
+        const itemsForWhatsApp = [];
+
+        this.items.forEach(cartItem => {
+            const product = productsData.find(p => p.id === cartItem.id);
+            if (product) {
+                const itemTotal = product.price * cartItem.quantity;
+                total += itemTotal;
+                itemsForWhatsApp.push({
+                    name: product.name,
+                    quantity: cartItem.quantity,
+                    total: itemTotal
+                });
+            }
+        });
+
+        if (window.WhatsAppConfig) {
+            const message = window.WhatsAppConfig.messages.checkout(itemsForWhatsApp, total);
+            const url = window.WhatsAppConfig.generateURL(message);
+            window.open(url, '_blank');
         }
     }
 };
 
 document.addEventListener('DOMContentLoaded', () => {
     window.StoreCart.init();
-    document.addEventListener('HeaderLoaded', () => {
-        window.StoreCart.updateBadge();
-    });
-    setTimeout(() => {
-        window.StoreCart.updateBadge();
-    }, 1000);
 });
