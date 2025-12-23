@@ -31,6 +31,8 @@ window.ComponentLoader = {
 
 document.addEventListener('DOMContentLoaded', () => {
     window.ComponentLoader.loadComponent('navbar-root', './src/components/header.html');
+    window.ComponentLoader.loadComponent('hero-root', './src/components/hero.html');
+    window.ComponentLoader.loadComponent('promo-root', './src/components/promo-banner.html');
     window.ComponentLoader.loadComponent('footer-root', './src/components/footer.html');
     window.ComponentLoader.loadComponent('whatsapp-root', './src/components/whatsapp-float.html');
 });
