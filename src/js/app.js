@@ -17,6 +17,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (document.getElementById('featured-categories-root')) {
         SECTIONS.push({ id: 'featured-categories-root', path: './src/components/featured-categories.html' });
     }
+    if (document.getElementById('bestsellers-root')) {
+        SECTIONS.push({ id: 'bestsellers-root', path: './src/components/bestsellers.html' });
+    }
     if (document.getElementById('shop-root')) {
         SECTIONS.push({ id: 'shop-root', path: './src/components/shop_layout.html' });
     }
@@ -79,9 +82,35 @@ document.addEventListener('DOMContentLoaded', async () => {
                 window.StoreUI.renderGrid(filteredProducts);
             });
 
-            const limit = parseInt(document.getElementById('catalog-root').dataset.limit || 8);
-            window.StoreUI.renderGrid(allProducts.slice(0, limit));
+            const categories = [...new Set(allProducts.map(p => p.category))].filter(cat => cat !== 'Cables');
+            const featuredProducts = [];
+
+            categories.forEach(category => {
+                const categoryProducts = allProducts.filter(p => p.category === category);
+                if (categoryProducts.length >= 2) {
+                    featuredProducts.push(categoryProducts[1]);
+                } else if (categoryProducts.length === 1) {
+                    featuredProducts.push(categoryProducts[0]);
+                }
+            });
+
+            window.StoreUI.renderGrid(featuredProducts);
             window.StoreUI.renderViewMoreButton(document.getElementById('catalog-root'));
+        }
+
+        if (document.getElementById('bestsellers-root')) {
+            const bestsellersContainer = document.getElementById('bestsellers-root');
+            const bestsellerGrid = bestsellersContainer.querySelector('#product-grid');
+
+            if (bestsellerGrid) {
+                const limit = parseInt(bestsellersContainer.dataset.limit || 8);
+                const bestsellers = allProducts.slice(0, limit);
+
+                bestsellers.forEach(product => {
+                    const cardHTML = window.StoreUI.fillCardTemplate(product);
+                    bestsellerGrid.insertAdjacentHTML('beforeend', cardHTML);
+                });
+            }
         }
 
     } catch (error) {
