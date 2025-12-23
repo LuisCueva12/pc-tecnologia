@@ -42,6 +42,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         const allProducts = await response.json();
         window.allProducts = allProducts;
 
+        if (window.SearchPreview) {
+            window.SearchPreview.init(allProducts);
+        }
+
         if (document.getElementById('shop-root')) {
             window.StoreFilters.init(allProducts, (filteredProducts) => {
                 window.StoreUI.renderGrid(filteredProducts);

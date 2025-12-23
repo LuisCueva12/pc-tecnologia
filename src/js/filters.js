@@ -68,11 +68,11 @@ window.StoreFilters = {
             }
         };
 
-        const desktopSearch = document.getElementById('global-search');
-        const mobileSearch = document.getElementById('mobile-search');
+        const shopSearchInput = document.getElementById('shop-search');
 
-        if (desktopSearch) desktopSearch.addEventListener('input', handleSearch);
-        if (mobileSearch) mobileSearch.addEventListener('input', handleSearch);
+        if (shopSearchInput) {
+            shopSearchInput.addEventListener('input', handleSearch);
+        }
     },
 
     resetFilters(originalMaxPrice) {

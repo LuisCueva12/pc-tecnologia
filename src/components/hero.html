@@ -1,22 +1,109 @@
 <div id="default-carousel" class="relative w-full" data-carousel="slide">
     <div class="relative h-[400px] sm:h-[500px] md:h-[600px] overflow-hidden">
 
-        <div class="duration-700 ease-in-out" data-carousel-item="active">
-            <img src="./src/assets/images/banner.jpg"
-                class="absolute block w-full h-full object-cover -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2"
+        <!-- Slide 1 -->
+        <div class="duration-700 ease-in-out h-full relative" data-carousel-item="active">
+            <!-- Imagen -->
+            <img src="./src/assets/images/banner.jpg" class="absolute block w-full h-full object-cover top-0 left-0"
                 alt="Banner 1">
+
+            <!-- Overlay -->
+            <div class="absolute inset-0 bg-black/50"></div>
+
+            <!-- Contenido Texto -->
+            <div class="absolute inset-0 flex items-center justify-center">
+                <div class="max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
+                    <div class="max-w-3xl mx-auto">
+                        <h1
+                            class="text-4xl font-bold font-inter text-white sm:text-5xl md:text-6xl tracking-tight mb-6">
+                            Tecnología que
+                            <strong class="text-[#8B5CF6] block sm:inline"> transforma </strong>
+                            tu mundo
+                        </h1>
+
+                        <p class="mt-4 text-base font-inter text-gray-200 sm:text-lg/relaxed md:text-xl mb-8">
+                            Descubre la mejor selección de equipos y accesorios para llevar tu productividad al
+                            siguiente nivel.
+                        </p>
+
+                        <div class="flex flex-wrap justify-center gap-4">
+                            <a class="inline-block rounded-xl border border-[#351A81] bg-[#351A81] px-8 py-3 font-medium font-inter text-white shadow-lg shadow-purple-900/20 hover:bg-[#4a24b3] hover:shadow-purple-900/40 transition-all active:scale-95"
+                                href="tienda.html">
+                                Ver Catálogo
+                            </a>
+
+                            <a class="inline-block rounded-xl border border-white/30 bg-white/10 backdrop-blur-sm px-8 py-3 font-medium font-inter text-white shadow-lg hover:bg-white/20 transition-all active:scale-95"
+                                href="#featured-categories-root">
+                                Explorar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
 
-        <div class="hidden duration-700 ease-in-out" data-carousel-item>
-            <img src="./src/assets/images/banner2.jpg"
-                class="absolute block w-full h-full object-cover -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2"
+        <!-- Slide 2 -->
+        <div class="hidden duration-700 ease-in-out h-full relative" data-carousel-item>
+            <img src="./src/assets/images/banner2.jpg" class="absolute block w-full h-full object-cover top-0 left-0"
                 alt="Banner 2">
+
+            <div class="absolute inset-0 bg-black/50"></div>
+
+            <div class="absolute inset-0 flex items-center justify-center">
+                <div class="max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
+                    <div class="max-w-3xl mx-auto">
+                        <h1
+                            class="text-4xl font-bold font-inter text-white sm:text-5xl md:text-6xl tracking-tight mb-6">
+                            Ofertas
+                            <strong class="text-[#EF4444] block sm:inline"> imperdibles </strong>
+                            esta semana
+                        </h1>
+
+                        <p class="mt-4 text-base font-inter text-gray-200 sm:text-lg/relaxed md:text-xl mb-8">
+                            Aprovecha descuentos increíbles en laptops, componentes y periféricos seleccionados.
+                        </p>
+
+                        <div class="flex flex-wrap justify-center gap-4">
+                            <a class="inline-block rounded-xl border border-[#EF4444] bg-[#EF4444] px-8 py-3 font-medium font-inter text-white shadow-lg shadow-red-900/20 hover:bg-red-600 hover:shadow-red-900/40 transition-all active:scale-95"
+                                href="tienda.html">
+                                Ver Ofertas
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
 
-        <div class="hidden duration-700 ease-in-out" data-carousel-item>
-            <img src="./src/assets/images/banner3.jpg"
-                class="absolute block w-full h-full object-cover -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2"
+        <!-- Slide 3 -->
+        <div class="hidden duration-700 ease-in-out h-full relative" data-carousel-item>
+            <img src="./src/assets/images/banner3.jpg" class="absolute block w-full h-full object-cover top-0 left-0"
                 alt="Banner 3">
+
+            <div class="absolute inset-0 bg-black/50"></div>
+
+            <div class="absolute inset-0 flex items-center justify-center">
+                <div class="max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
+                    <div class="max-w-3xl mx-auto">
+                        <h1
+                            class="text-4xl font-bold font-inter text-white sm:text-5xl md:text-6xl tracking-tight mb-6">
+                            Innovación
+                            <strong class="text-[#10B981] block sm:inline"> sin límites </strong>
+                            para ti
+                        </h1>
+
+                        <p class="mt-4 text-base font-inter text-gray-200 sm:text-lg/relaxed md:text-xl mb-8">
+                            Encuentra lo último en gadgets y tecnología de punta para mantenerte siempre actualizado.
+                        </p>
+
+                        <div class="flex flex-wrap justify-center gap-4">
+                            <a class="inline-block rounded-xl border border-[#10B981] bg-[#10B981] px-8 py-3 font-medium font-inter text-white shadow-lg shadow-green-900/20 hover:bg-green-600 hover:shadow-green-900/40 transition-all active:scale-95"
+                                href="tienda.html">
+                                Lo Nuevo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
