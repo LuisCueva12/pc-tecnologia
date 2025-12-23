@@ -14,6 +14,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (document.getElementById('catalog-root')) {
         SECTIONS.push({ id: 'catalog-root', path: './src/components/catalog.html' });
     }
+    if (document.getElementById('featured-categories-root')) {
+        SECTIONS.push({ id: 'featured-categories-root', path: './src/components/featured-categories.html' });
+    }
     if (document.getElementById('shop-root')) {
         SECTIONS.push({ id: 'shop-root', path: './src/components/shop_layout.html' });
     }

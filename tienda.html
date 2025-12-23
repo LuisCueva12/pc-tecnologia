@@ -24,24 +24,40 @@
     <div id="navbar-root"></div>
 
     <!-- Contenido Principal -->
-    <main class="flex-grow pt-24"> <!-- pt-24 para compensar el navbar fijo -->
+    <main class="flex-grow">
 
-        <!-- Título de Página (Banner simple) -->
-        <div class="bg-black text-white py-12 mb-8">
-            <div class="max-w-7xl mx-auto px-4 text-center">
-                <h1 class="text-4xl font-montserrat font-bold tracking-wider">TIENDA OFICIAL</h1>
-                <p class="text-gray-400 mt-2">Explora nuestro inventario completo de hardware</p>
+        <!-- Banner con Imagen de Fondo -->
+        <div class="relative h-80 sm:h-96 md:h-[24rem] bg-gray-900 overflow-hidden">
+            <img src="./src/assets/images/banner-tienda.jpg" alt="Banner Tienda"
+                class="absolute inset-0 w-full h-full object-cover object-center">
+
+            <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-black/50 to-black/60"></div>
+
+            <div class="relative h-full flex items-end pb-16 sm:pb-20 md:pb-24">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-center">
+                    <h1 style="font-size: 2.5em;"
+                        class="font-montserrat font-bold text-white mb-4 drop-shadow-2xl leading-tight">
+                        Tienda Oficial
+                    </h1>
+                    <p class="text-lg sm:text-xl md:text-2xl text-white/95 font-inter drop-shadow-lg">
+                        Explora nuestro inventario completo de productos tecnológicos
+                    </p>
+                </div>
             </div>
         </div>
 
         <!-- Catálogo Completo con Sidebar -->
-        <section id="shop-root" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12"></section>
+        <section id="shop-root" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-15 pb-12"></section>
     </main>
 
     <!-- Contenedor del Footer -->
     <div id="footer-root"></div>
 
+    <!-- Contenedor del WhatsApp Flotante -->
+    <div id="whatsapp-root"></div>
+
     <!-- Scripts Modulares -->
+    <script src="./src/js/whatsapp-config.js"></script>
     <script src="./src/js/components.js"></script>
     <script src="./src/js/toast.js"></script>
     <script src="./src/js/cart.js"></script>
