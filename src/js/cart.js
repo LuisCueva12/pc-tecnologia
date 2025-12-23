@@ -38,35 +38,23 @@ window.StoreCart = {
     },
 
     updateBadge() {
-        const badge = document.getElementById('cart-count');
-        if (!badge) return;
-
         const totalCount = this.items.reduce((sum, item) => sum + item.quantity, 0);
-        badge.textContent = totalCount;
 
-        if (totalCount > 0) {
-            badge.classList.remove('opacity-0');
-        } else {
-            badge.classList.add('opacity-0');
-        }
-    },
-
-    async toggle() {
-        if (this.isLoading) return;
-
-        let sidebar = document.getElementById('cart-sidebar');
-
-        if (!sidebar) {
-            await this.createSidebar();
-            sidebar = document.getElementById('cart-sidebar');
+        // 1. Badge del Header
+        const badge = document.getElementById('cart-count');
+        if (badge) {
+            badge.textContent = totalCount;
+            if (totalCount > 0) {
+                badge.classList.remove('opacity-0', 'scale-0');
+            } else {
+                badge.classList.add('scale-0');
+            }
         }
 
-        const isOpen = sidebar.classList.contains('translate-x-0');
-
-        if (isOpen) {
-            this.close();
-        } else {
-            this.open();
+        // 2. Contador del Sidebar (si existe)
+        const sidebarCount = document.getElementById('cart-sidebar-count');
+        if (sidebarCount) {
+            sidebarCount.textContent = `(${totalCount})`;
         }
     },
 
@@ -82,35 +70,63 @@ window.StoreCart = {
 
         this.isLoading = false;
         this.renderItems();
+        this.updateBadge(); // <--- Sincronización crucial añadida
     },
 
     open() {
-        const sidebar = document.getElementById('cart-sidebar');
-        const overlay = document.getElementById('cart-overlay');
+        const sidebarWrapper = document.getElementById('cart-sidebar');
+        const backdrop = document.getElementById('cart-backdrop');
+        const panel = document.getElementById('cart-panel');
 
-        if (sidebar && overlay) {
+        if (sidebarWrapper && backdrop && panel) {
             this.renderItems();
-            overlay.classList.remove('hidden');
+
+            // Habilitar interacción
+            sidebarWrapper.classList.remove('pointer-events-none');
+            backdrop.classList.remove('pointer-events-none', 'opacity-0');
+
+            // Animar panel
             requestAnimationFrame(() => {
-                overlay.classList.remove('opacity-0');
-                sidebar.classList.remove('translate-x-full');
-                sidebar.classList.add('translate-x-0');
+                panel.classList.remove('translate-x-full');
             });
         }
     },
 
     close() {
-        const sidebar = document.getElementById('cart-sidebar');
-        const overlay = document.getElementById('cart-overlay');
+        const sidebarWrapper = document.getElementById('cart-sidebar');
+        const backdrop = document.getElementById('cart-backdrop');
+        const panel = document.getElementById('cart-panel');
 
-        if (sidebar && overlay) {
-            overlay.classList.add('opacity-0');
-            sidebar.classList.remove('translate-x-0');
-            sidebar.classList.add('translate-x-full');
+        if (sidebarWrapper && backdrop && panel) {
+            // Animar cierre
+            panel.classList.add('translate-x-full');
+            backdrop.classList.add('opacity-0');
 
+            // Deshabilitar interacción después de la animación
             setTimeout(() => {
-                overlay.classList.add('hidden');
-            }, 300);
+                sidebarWrapper.classList.add('pointer-events-none');
+                backdrop.classList.add('pointer-events-none');
+            }, 500); // 500ms coincide con duration-500 del CSS
+        }
+    },
+
+    async toggle() {
+        if (this.isLoading) return;
+
+        let panel = document.getElementById('cart-panel');
+
+        if (!panel) {
+            await this.createSidebar();
+            panel = document.getElementById('cart-panel');
+        }
+
+        if (panel) {
+            const isOpen = !panel.classList.contains('translate-x-full');
+            if (isOpen) {
+                this.close();
+            } else {
+                this.open();
+            }
         }
     },
 
