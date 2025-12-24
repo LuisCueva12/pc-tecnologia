@@ -1,48 +1,3 @@
-window.MobileMenu = {
-    open() {
-        const wrapper = document.getElementById('mobile-menu-wrapper');
-        const backdrop = document.getElementById('mobile-menu-backdrop');
-        const panel = document.getElementById('mobile-menu-panel');
-
-        if (wrapper && backdrop && panel) {
-            wrapper.classList.remove('pointer-events-none');
-            backdrop.classList.remove('pointer-events-none', 'opacity-0');
-            document.body.style.overflow = 'hidden';
-            requestAnimationFrame(() => {
-                panel.classList.remove('translate-x-full');
-            });
-        }
-    },
-
-    close() {
-        const wrapper = document.getElementById('mobile-menu-wrapper');
-        const backdrop = document.getElementById('mobile-menu-backdrop');
-        const panel = document.getElementById('mobile-menu-panel');
-
-        if (wrapper && backdrop && panel) {
-            panel.classList.add('translate-x-full');
-            backdrop.classList.add('opacity-0');
-            document.body.style.overflow = '';
-            setTimeout(() => {
-                wrapper.classList.add('pointer-events-none');
-                backdrop.classList.add('pointer-events-none');
-            }, 300);
-        }
-    },
-
-    toggle() {
-        const panel = document.getElementById('mobile-menu-panel');
-        if (!panel) return;
-
-        const isOpen = !panel.classList.contains('translate-x-full');
-        if (isOpen) {
-            this.close();
-        } else {
-            this.open();
-        }
-    }
-};
-
 function initHeader() {
     const navbar = document.getElementById('navbar');
 
@@ -57,39 +12,34 @@ function initHeader() {
     }
 }
 
-function setupMobileMenu() {
-    const menuToggle = document.getElementById('mobile-menu-toggle');
-    const menuClose = document.getElementById('mobile-menu-close');
-    const menuBackdrop = document.getElementById('mobile-menu-backdrop');
+function setupWhatsAppButtons() {
+    const cotizarDesktop = document.getElementById('cotizar-desktop-btn');
+    const cotizarMobile = document.getElementById('cotizar-mobile-btn');
 
-    if (menuToggle) {
-        menuToggle.addEventListener('click', () => {
-            if (window.MobileMenu) {
-                window.MobileMenu.open();
+    function updateWhatsAppLinks() {
+        if (window.WhatsAppConfig && window.WhatsAppConfig.messages && window.WhatsAppConfig.messages.general) {
+            const message = window.WhatsAppConfig.messages.general;
+            const url = window.WhatsAppConfig.generateURL(message);
+            
+            if (cotizarDesktop) {
+                cotizarDesktop.href = url;
             }
-        });
+            if (cotizarMobile) {
+                cotizarMobile.href = url;
+            }
+        }
     }
 
-    if (menuClose) {
-        menuClose.addEventListener('click', () => {
-            if (window.MobileMenu) {
-                window.MobileMenu.close();
-            }
-        });
-    }
-
-    if (menuBackdrop) {
-        menuBackdrop.addEventListener('click', () => {
-            if (window.MobileMenu) {
-                window.MobileMenu.close();
-            }
-        });
+    if (window.WhatsAppConfig) {
+        updateWhatsAppLinks();
+    } else {
+        document.addEventListener('SocialConfigLoaded', updateWhatsAppLinks);
     }
 }
 
 document.addEventListener('HeaderLoaded', () => {
     initHeader();
-    setupMobileMenu();
+    setupWhatsAppButtons();
 });
 
 window.initHeader = initHeader;
