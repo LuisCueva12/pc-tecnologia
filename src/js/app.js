@@ -78,24 +78,6 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (product) {
                 await window.StoreUI.init();
                 window.StoreUI.renderProductDetail(product);
-
-                requestAnimationFrame(async () => {
-                    const relatedProductsRoot = document.getElementById('related-products-root');
-                    if (relatedProductsRoot) {
-                        await window.ComponentLoader.loadComponent('related-products-root', './src/components/related-products.html');
-                        
-                        requestAnimationFrame(() => {
-                            const related = allProducts
-                                .filter(p => p.category === product.category && p.id !== product.id)
-                                .slice(0, 8);
-
-                            const relatedGrid = document.getElementById('related-products-grid');
-                            if (related.length > 0 && relatedGrid) {
-                                window.StoreUI.renderRelatedProducts(related);
-                            }
-                        });
-                    }
-                });
             } else {
                 const detailRoot = document.getElementById('product-detail-root');
                 if (detailRoot) {
@@ -133,6 +115,33 @@ document.addEventListener('DOMContentLoaded', async () => {
                 });
                 
                 window.StoreUI.renderViewMoreButton(catalogRoot);
+            }
+        }
+
+        if (document.getElementById('related-products-section')) {
+            const params = new URLSearchParams(window.location.search);
+            const productId = parseInt(params.get('id'));
+            const currentProduct = allProducts.find(p => p.id === productId);
+            
+            if (currentProduct) {
+                const relatedGrid = document.getElementById('related-products-grid');
+                if (relatedGrid) {
+                    const related = allProducts
+                        .filter(p => p.category === currentProduct.category && p.id !== currentProduct.id)
+                        .slice(0, 4);
+                    
+                    if (related.length > 0) {
+                        relatedGrid.innerHTML = '';
+                        related.forEach(product => {
+                            const cardHTML = window.StoreUI.fillCardTemplate(product);
+                            if (cardHTML) {
+                                relatedGrid.insertAdjacentHTML('beforeend', cardHTML);
+                            }
+                        });
+                    } else {
+                        relatedGrid.innerHTML = '<p class="col-span-full text-center text-gray-500 py-8 font-body">No hay productos relacionados disponibles</p>';
+                    }
+                }
             }
         }
 

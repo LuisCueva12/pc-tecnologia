@@ -114,9 +114,16 @@ window.StoreUI = {
         document.title = `${product.name} - Computron`;
     },
 
-    renderRelatedProducts(products) {
+    async renderRelatedProducts(products) {
+        if (!this.cardTemplate) {
+            await this.init();
+        }
+        
         const container = document.getElementById('related-products-grid');
-        if (!container || !this.cardTemplate) return;
+        if (!container || !this.cardTemplate) {
+            console.warn('No se pudo renderizar productos relacionados: contenedor o template no disponible');
+            return;
+        }
 
         container.innerHTML = '';
         
