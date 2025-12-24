@@ -18,13 +18,10 @@ window.ComponentLoader = {
                 throw new Error('Contenido vacío recibido');
             }
 
-            targetElement.innerHTML = htmlContent;
+            targetElement.innerHTML = htmlContent.trim();
 
             if (targetId === 'navbar-root') {
                 document.dispatchEvent(new Event('HeaderLoaded'));
-            }
-            if (targetId === 'hero-root') {
-                document.dispatchEvent(new Event('HeroLoaded'));
             }
             
             return true;

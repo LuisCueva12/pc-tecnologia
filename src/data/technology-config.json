@@ -1,0 +1,25 @@
+{
+  "title": "Tecnología",
+  "subtitle": "Potencia y rendimiento para tu día a día",
+  "categories": [
+    {
+      "name": "Computadoras",
+      "description": "Equipos de alto rendimiento",
+      "image": "./src/assets/images/categoria-computadoras.jpg",
+      "link": "tienda.html?categoria=Computadoras"
+    },
+    {
+      "name": "Accesorios",
+      "description": "Complementa tu setup",
+      "image": "./src/assets/images/categoria-accesorios.jpg",
+      "link": "tienda.html?categoria=Accesorios"
+    }
+  ],
+  "promo": {
+    "name": "Ofertas Especiales",
+    "description": "Hasta 50% de descuento",
+    "image": "./src/assets/images/categoria-ofertas.jpg",
+    "link": "tienda.html"
+  }
+}
+

@@ -13,7 +13,7 @@
         },
         {
           "text": "Explorar",
-          "href": "#featured-categories-root",
+              "href": "#technology-root",
           "primary": false
         }
       ]

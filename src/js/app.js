@@ -19,17 +19,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (document.getElementById('catalog-root')) {
             components.push({ id: 'catalog-root', path: './src/components/catalog.html' });
         }
-        if (document.getElementById('featured-categories-root')) {
-            components.push({ id: 'featured-categories-root', path: './src/components/featured-categories.html' });
-        }
         if (document.getElementById('bestsellers-root')) {
             components.push({ id: 'bestsellers-root', path: './src/components/bestsellers.html' });
-        }
-        if (document.getElementById('promo-root')) {
-            components.push({ id: 'promo-root', path: './src/components/promo-banner.html' });
-        }
-        if (document.getElementById('faq-root')) {
-            components.push({ id: 'faq-root', path: './src/components/faq.html' });
         }
         if (document.getElementById('whatsapp-root')) {
             components.push({ id: 'whatsapp-root', path: './src/components/whatsapp-float.html' });

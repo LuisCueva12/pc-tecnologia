@@ -1,0 +1,31 @@
+{
+  "badge": {
+    "text": "Spotlight del Mes",
+    "icon": true
+  },
+  "title": {
+    "main": "Potencia Extrema para",
+    "highlight": "Creadores & Gamers"
+  },
+  "description": "Descubre nuestra selección premium de componentes diseñados para romper límites. Rendimiento sin compromisos.",
+  "buttons": [
+    {
+      "text": "Ver Colección",
+      "href": "tienda.html",
+      "primary": true
+    },
+    {
+      "text": "Saber Más",
+      "href": "#",
+      "primary": false
+    }
+  ],
+  "product": {
+    "image": "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&q=80",
+    "alt": "Gaming Setup",
+    "badge": "NUEVO INGRESO",
+    "category": "Bundle Exclusivo",
+    "name": "Pro Creator Kit"
+  }
+}
+

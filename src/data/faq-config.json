@@ -1,0 +1,30 @@
+{
+  "title": "Preguntas Frecuentes",
+  "subtitle": "Resolvemos las dudas más comunes sobre nuestros productos y servicios",
+  "questions": [
+    {
+      "question": "¿Cuáles son los métodos de pago disponibles?",
+      "answer": "Aceptamos pagos con tarjeta de crédito, débito, transferencia bancaria y efectivo al momento de la entrega. También ofrecemos opciones de pago en cuotas sin intereses en compras mayores a S/ 500."
+    },
+    {
+      "question": "¿Cuánto tiempo tarda el envío?",
+      "answer": "En Lima Metropolitana, realizamos entregas en 24-48 horas hábiles. Para provincias, el tiempo de entrega oscila entre 3 a 7 días hábiles dependiendo de la ubicación. Ofrecemos servicio express con entrega el mismo día para pedidos realizados antes de las 2:00 PM."
+    },
+    {
+      "question": "¿Los productos tienen garantía?",
+      "answer": "Sí, todos nuestros productos cuentan con garantía oficial del fabricante. La duración de la garantía varía según el producto (generalmente entre 1 a 3 años). Gestionamos tu garantía directamente en Perú sin necesidad de trámites internacionales complicados."
+    },
+    {
+      "question": "¿Ofrecen soporte técnico después de la compra?",
+      "answer": "Absolutamente. Nuestro equipo de técnicos especializados está disponible para ayudarte con la instalación, configuración y solución de problemas. Ofrecemos soporte telefónico, por chat y también servicio técnico a domicilio previa cita para equipos complejos."
+    }
+  ],
+  "contact": {
+    "text": "¿No encontraste lo que buscabas?",
+    "button": {
+      "text": "Contáctanos",
+      "href": "https://wa.me/51987654321"
+    }
+  }
+}
+
