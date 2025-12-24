@@ -24,6 +24,16 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         await window.ComponentLoader.loadAll(components);
         await new Promise(resolve => setTimeout(resolve, 100));
+        
+        if (document.getElementById('whatsapp-root')) {
+            const whatsappBtn = document.getElementById('whatsapp-float-btn');
+            if (whatsappBtn && window.WhatsAppConfig) {
+                const message = window.WhatsAppConfig.messages.general;
+                const whatsappUrl = window.WhatsAppConfig.generateURL(message);
+                whatsappBtn.href = whatsappUrl;
+            }
+        }
+        
         if (window.StoreCart) {
             window.StoreCart.init();
         }

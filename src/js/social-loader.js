@@ -32,6 +32,8 @@ async function loadSocialConfig() {
                 </a>
             `).join('');
         }
+
+        document.dispatchEvent(new Event('SocialConfigLoaded'));
     } catch (error) {
         console.error('Error cargando configuración social:', error);
     }
