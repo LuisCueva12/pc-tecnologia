@@ -23,7 +23,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
 
         await window.ComponentLoader.loadAll(components);
-        await new Promise(resolve => setTimeout(resolve, 100));
         
         if (document.getElementById('whatsapp-root')) {
             const whatsappBtn = document.getElementById('whatsapp-float-btn');

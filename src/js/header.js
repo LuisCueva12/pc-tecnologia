@@ -44,19 +44,7 @@ window.MobileMenu = {
 };
 
 function initHeader() {
-    const searchToggle = document.getElementById('mobile-search-toggle');
-    const searchBar = document.getElementById('mobile-search-bar');
-    const searchInput = document.getElementById('mobile-search-input');
     const navbar = document.getElementById('navbar');
-
-    if (searchToggle && searchBar) {
-        searchToggle.addEventListener('click', () => {
-            searchBar.classList.toggle('hidden');
-            if (!searchBar.classList.contains('hidden') && searchInput) {
-                setTimeout(() => searchInput.focus(), 100);
-            }
-        });
-    }
 
     if (navbar) {
         window.addEventListener('scroll', () => {
@@ -69,10 +57,39 @@ function initHeader() {
     }
 }
 
+function setupMobileMenu() {
+    const menuToggle = document.getElementById('mobile-menu-toggle');
+    const menuClose = document.getElementById('mobile-menu-close');
+    const menuBackdrop = document.getElementById('mobile-menu-backdrop');
+
+    if (menuToggle) {
+        menuToggle.addEventListener('click', () => {
+            if (window.MobileMenu) {
+                window.MobileMenu.open();
+            }
+        });
+    }
+
+    if (menuClose) {
+        menuClose.addEventListener('click', () => {
+            if (window.MobileMenu) {
+                window.MobileMenu.close();
+            }
+        });
+    }
+
+    if (menuBackdrop) {
+        menuBackdrop.addEventListener('click', () => {
+            if (window.MobileMenu) {
+                window.MobileMenu.close();
+            }
+        });
+    }
+}
+
 document.addEventListener('HeaderLoaded', () => {
-    requestAnimationFrame(() => {
-        requestAnimationFrame(initHeader);
-    });
+    initHeader();
+    setupMobileMenu();
 });
 
 window.initHeader = initHeader;

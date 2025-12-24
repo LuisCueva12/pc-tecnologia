@@ -1,4 +1,4 @@
-<div class="bg-white rounded-3xl shadow-sm border border-gray-100 p-6 lg:p-12 animate-fade-in-up pb-12">
+<div class="bg-white rounded-3xl shadow-sm border border-gray-100 p-6 lg:p-12 animate-fade-in-up pb-6 lg:pb-12">
     <nav class="flex mb-8 text-sm font-medium text-gray-500 overflow-x-auto whitespace-nowrap font-body">
         <a href="index.html" class="hover:text-[#351A81] transition-colors">Inicio</a>
         <span class="mx-2">/</span>
@@ -27,7 +27,7 @@
 
             <div class="text-small text-gray-400 mb-6 font-mono font-body">CODE: {{id}}</div>
 
-            <div class="flex items-center gap-4 mb-6">
+            <div class="flex flex-wrap items-center gap-4 mb-6">
                 <span class="text-4xl font-extrabold text-[#351A81] font-body">S/ {{price}}</span>
                 <span
                     class="text-xs px-2 py-1 bg-green-100 text-green-700 rounded-full font-bold flex items-center gap-1 font-body">
@@ -44,26 +44,27 @@
                 </ul>
             </div>
 
-            <div class="flex flex-col sm:flex-row gap-3 mt-auto">
+            <div class="flex flex-row gap-3 mt-auto">
                 <div
-                    class="flex items-center border-2 border-gray-200 rounded-full px-4 h-14 w-max hover:border-[#351A81] transition-colors">
-                    <button class="text-gray-400 hover:text-[#351A81] px-2 text-xl font-bold font-body" type="button"
+                    class="flex items-center border-2 border-gray-200 rounded-full px-2 sm:px-4 h-14 w-auto hover:border-[#351A81] transition-colors flex-shrink-0">
+                    <button class="text-gray-400 hover:text-[#351A81] px-1 sm:px-2 text-lg sm:text-xl font-bold font-body" type="button"
                         aria-label="Disminuir cantidad" onclick="this.nextElementSibling.stepDown()">-</button>
                     <input type="number" id="qty-input" value="1" min="1" max="10"
-                        class="w-12 text-center bg-transparent border-none focus:ring-0 font-bold text-gray-900 text-lg appearance-none h-full outline-none font-body"
+                        class="w-8 sm:w-12 text-center bg-transparent border-none focus:ring-0 font-bold text-gray-900 text-base sm:text-lg appearance-none h-full outline-none font-body"
                         readonly>
-                    <button class="text-gray-400 hover:text-[#351A81] px-2 text-xl font-bold font-body" type="button"
+                    <button class="text-gray-400 hover:text-[#351A81] px-1 sm:px-2 text-lg sm:text-xl font-bold font-body" type="button"
                         aria-label="Aumentar cantidad" onclick="this.previousElementSibling.stepUp()">+</button>
                 </div>
 
                 <button onclick="window.StoreCart.add(Number('{{id}}'), document.getElementById('qty-input').value)"
-                    class="flex-1 bg-[#351A81] hover:bg-[#4a24b3] text-white h-14 rounded-full font-bold shadow-xl shadow-purple-900/20 transition-all transform active:scale-95 flex items-center justify-center gap-3 text-lg font-body">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                    class="flex-1 bg-[#351A81] hover:bg-[#4a24b3] text-white h-14 rounded-full font-bold shadow-xl shadow-purple-900/20 transition-all transform active:scale-95 flex items-center justify-center gap-3 text-base sm:text-lg font-body">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 sm:h-6 sm:w-6" fill="none" viewBox="0 0 24 24"
                         stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
                     </svg>
-                    <span>Añadir al Carrito</span>
+                    <span class="hidden sm:inline">Añadir al Carrito</span>
+                    <span class="sm:hidden">Añadir</span>
                 </button>
 
                 <a href="{{whatsapp_url}}" target="_blank"
