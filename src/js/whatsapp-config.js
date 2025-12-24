@@ -1,16 +1,9 @@
-/**
- * Configuración de WhatsApp
- */
-
 const WHATSAPP_CONFIG = {
     phoneNumber: '51999999999',
-
     messages: {
         general: 'Hola, quiero información sobre sus productos',
-
         productInquiry: (productName, price) =>
             `Hola, estoy interesado en el producto ${productName}...`,
-
         checkout: (items, total) => {
             let message = 'Hola, quiero realizar el siguiente pedido:\n\n';
             items.forEach(item => {
@@ -20,7 +13,6 @@ const WHATSAPP_CONFIG = {
             return message;
         }
     },
-
     generateURL: function (message) {
         const encodedMessage = encodeURIComponent(message);
         return `https://wa.me/${this.phoneNumber}?text=${encodedMessage}`;

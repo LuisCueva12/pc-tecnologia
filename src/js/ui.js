@@ -114,29 +114,4 @@ window.StoreUI = {
         document.title = `${product.name} - Computron`;
     },
 
-    async renderRelatedProducts(products) {
-        if (!this.cardTemplate) {
-            await this.init();
-        }
-        
-        const container = document.getElementById('related-products-grid');
-        if (!container || !this.cardTemplate) {
-            console.warn('No se pudo renderizar productos relacionados: contenedor o template no disponible');
-            return;
-        }
-
-        container.innerHTML = '';
-        
-        if (products.length === 0) {
-            container.innerHTML = '<p class="col-span-full text-center text-gray-500 py-8 font-body">No hay productos relacionados disponibles</p>';
-            return;
-        }
-
-        products.forEach(product => {
-            const cardHTML = this.fillCardTemplate(product);
-            if (cardHTML) {
-                container.insertAdjacentHTML('beforeend', cardHTML);
-            }
-        });
-    }
 };

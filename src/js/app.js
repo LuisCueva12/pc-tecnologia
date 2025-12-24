@@ -1,7 +1,3 @@
-/**
- * Orquestador de la Aplicación
- */
-
 document.addEventListener('DOMContentLoaded', async () => {
     if (!window.ComponentLoader || !window.StoreUI || !window.StoreFilters) {
         console.error("Módulos críticos faltantes");
@@ -9,10 +5,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     try {
-        // 🔥 CARGAR TODOS LOS COMPONENTES EN UN SOLO LUGAR (ORDEN CORRECTO)
         const components = [];
-        
-        // Componentes principales (siempre presentes)
         if (document.getElementById('navbar-root')) {
             components.push({ id: 'navbar-root', path: './src/components/header.html' });
         }
@@ -29,22 +22,15 @@ document.addEventListener('DOMContentLoaded', async () => {
             components.push({ id: 'shop-root', path: './src/components/shop_layout.html' });
         }
 
-        // Cargar todos los componentes primero
         await window.ComponentLoader.loadAll(components);
-
-        // Esperar un momento para que el DOM se actualice completamente
         await new Promise(resolve => setTimeout(resolve, 100));
-
-        // 🔥 Inicializar módulos DESPUÉS de que los componentes estén cargados
         if (window.StoreCart) {
             window.StoreCart.init();
         }
 
-        // Inicializar header si existe (fallback si el evento HeaderLoaded no se disparó)
         if (document.getElementById('navbar') && window.initHeader) {
             window.initHeader();
         }
-
 
         await window.StoreUI.init();
 
@@ -107,7 +93,6 @@ document.addEventListener('DOMContentLoaded', async () => {
                     }
                 });
 
-                // Renderizar directamente en el grid del catálogo
                 catalogGrid.innerHTML = '';
                 featuredProducts.forEach(product => {
                     const cardHTML = window.StoreUI.fillCardTemplate(product);
@@ -130,8 +115,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                         .filter(p => p.category === currentProduct.category && p.id !== currentProduct.id)
                         .slice(0, 4);
                     
+                    relatedGrid.innerHTML = '';
                     if (related.length > 0) {
-                        relatedGrid.innerHTML = '';
                         related.forEach(product => {
                             const cardHTML = window.StoreUI.fillCardTemplate(product);
                             if (cardHTML) {
