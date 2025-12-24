@@ -1,7 +1,3 @@
-/**
- * UI Module - DOM Manipulation and Rendering
- */
-
 window.StoreUI = {
     cardTemplate: null,
     detailTemplate: null,
@@ -40,12 +36,19 @@ window.StoreUI = {
     fillCardTemplate(product) {
         if (!this.cardTemplate) return '';
 
+        let whatsappUrl = '#';
+        if (window.WhatsAppConfig) {
+            const message = window.WhatsAppConfig.messages.productInquiry(product.name, product.price.toFixed(2));
+            whatsappUrl = window.WhatsAppConfig.generateURL(message);
+        }
+
         return this.cardTemplate
             .replace(/{{name}}/g, product.name)
             .replace(/{{category}}/g, product.category)
             .replace(/{{price}}/g, product.price.toFixed(2))
             .replace(/{{image}}/g, product.image)
-            .replace(/{{id}}/g, product.id);
+            .replace(/{{id}}/g, product.id)
+            .replace(/{{whatsapp_url}}/g, whatsappUrl);
     },
 
     renderViewMoreButton(container) {
@@ -53,7 +56,7 @@ window.StoreUI = {
 
         const buttonHTML = `
             <div id="view-more-btn" class="mt-12 text-center col-span-full">
-                <a href="tienda.html" class="inline-block bg-transparent border-2 border-[#351A81] text-[#351A81] hover:bg-[#351A81] hover:text-white px-10 py-3 rounded-full font-bold font-montserrat tracking-widest transition-all uppercase text-sm">
+                <a href="tienda.html" class="inline-block bg-transparent border-2 border-[#351A81] text-[#351A81] hover:bg-[#351A81] hover:text-white px-10 py-3 rounded-full font-bold font-body tracking-widest transition-all uppercase text-sm">
                     Ver Catálogo Completo
                 </a>
             </div>
@@ -68,7 +71,7 @@ window.StoreUI = {
         container.innerHTML = categories.map(cat => `
             <label class="flex items-center space-x-3 cursor-pointer group">
                 <input type="checkbox" value="${cat}" class="category-checkbox form-checkbox h-5 w-5 text-[#351A81] rounded border-gray-300 focus:ring-[#351A81] transition duration-150 ease-in-out">
-                <span class="text-gray-700 font-inter group-hover:text-[#351A81] transition-colors capitalize">${cat}</span>
+                <span class="text-gray-700 font-body group-hover:text-[#351A81] transition-colors capitalize">${cat}</span>
             </label>
         `).join('');
     },

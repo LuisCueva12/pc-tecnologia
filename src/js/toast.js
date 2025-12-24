@@ -1,7 +1,3 @@
-/**
- * Toast Notifications Module
- */
-
 window.StoreToast = {
     container: null,
 
@@ -30,7 +26,7 @@ window.StoreToast = {
 
         toast.innerHTML = `
             <div class="flex-shrink-0">${icon}</div>
-            <div class="font-medium font-inter text-sm">${message}</div>
+            <div class="font-medium font-body text-sm">${message}</div>
         `;
 
         this.container.appendChild(toast);

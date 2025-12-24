@@ -9,7 +9,7 @@ const WHATSAPP_CONFIG = {
         general: 'Hola, quiero información sobre sus productos',
 
         productInquiry: (productName, price) =>
-            `Hola, estoy interesado en el producto: *${productName}* (S/ ${price})`,
+            `Hola, estoy interesado en el producto ${productName}...`,
 
         checkout: (items, total) => {
             let message = 'Hola, quiero realizar el siguiente pedido:\n\n';
