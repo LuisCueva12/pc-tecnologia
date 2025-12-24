@@ -1,16 +1,8 @@
 # 📋 Resumen General del Proyecto
 
-## 👨‍💻 Desarrollador y Autor
-
-**Desarrollado por:** Luis Cueva
-
-Este proyecto fue creado y desarrollado por Luis Cueva. Todas las funcionalidades, arquitectura y diseño fueron implementados por el autor.
-
----
-
 ## 🎯 Descripción del Proyecto
 
-**Computron** es un catálogo digital de productos tecnológicos desarrollado por **Luis Cueva**. Es una aplicación web moderna que permite a los usuarios explorar, buscar y gestionar productos de hardware y accesorios informáticos.
+**Computron** es un catálogo digital de productos tecnológicos. Es una aplicación web moderna que permite a los usuarios explorar, buscar y gestionar productos de hardware y accesorios informáticos.
 
 ### Características Principales
 
@@ -262,7 +254,7 @@ El proyecto sigue una **arquitectura modular** basada en:
 
 ## 🎓 Propósito del Proyecto
 
-Este proyecto es una **demo académica** desarrollada por Softech Peru para demostrar:
+Este proyecto es una aplicación web que demuestra:
 - Arquitectura modular sin frameworks
 - Buenas prácticas de desarrollo web
 - Diseño responsive moderno
@@ -272,6 +264,5 @@ Este proyecto es una **demo académica** desarrollada por Softech Peru para demo
 ---
 
 **Versión**: 1.0.0  
-**Autor**: Softech Peru  
 **Licencia**: MIT  
 **Última Actualización**: 2025

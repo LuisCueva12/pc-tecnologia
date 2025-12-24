@@ -1,9 +1,5 @@
 # 🛍️ Computron - Catálogo Digital de Productos
 
-## 👨‍💻 Autor
-
-**Desarrollado por:** Luis Cueva
-
 ---
 
 ## 📋 Descripción
@@ -35,7 +31,7 @@ Computron es un catálogo digital moderno de productos tecnológicos. Es una apl
 
 ## 📁 Estructura del Proyecto
 
-```
+```text
 tienda/
 │
 ├── 📄 index.html              # Página principal
@@ -98,16 +94,19 @@ tienda/
 1. **Clonar o descargar el proyecto**
 
 2. **Instalar dependencias:**
+
    ```bash
    npm install
    ```
 
 3. **Arrancar Tailwind CSS en modo desarrollo:**
+
    ```bash
    npm run dev
    ```
-   
+
    O usando el comando completo:
+
    ```bash
    npx @tailwindcss/cli -i ./src/input.css -o ./dist/output.css --watch
    ```
@@ -204,7 +203,7 @@ npm run build
 Todos los datos se configuran mediante archivos JSON en `src/data/`:
 
 | Archivo | Descripción |
-|---------|-------------|
+| ------- | ----------- |
 | `products.json` | Base de datos de productos |
 | `hero-config.json` | Banners del carrusel principal |
 | `categories-config.json` | Categorías destacadas |
@@ -290,32 +289,6 @@ Todos los datos se configuran mediante archivos JSON en `src/data/`:
 
 Este proyecto está bajo la Licencia MIT. Ver el archivo `LICENSE` para más detalles.
 
-**Copyright (c) 2025 Luis Cueva**
-
 ---
 
-## 🙏 Agradecimientos
-
-- Tailwind CSS por el framework de utilidades
-- Google Fonts por las tipografías
-- Comunidad de desarrolladores por las herramientas open source
-
----
-
-## 📞 Soporte
-
-Para preguntas o soporte, consulta la documentación completa en la carpeta `docs/`.
-
----
-
-## 🎯 Próximos Pasos
-
-1. **Lee la documentación:** Empieza con `docs/00-indice-documentacion.md`
-2. **Configura tus productos:** Sigue `docs/02-informacion-productos.md`
-3. **Personaliza el diseño:** Usa `docs/10-desarrollo-avanzado.md`
-4. **Agrega contenido:** Configura banners, categorías y más
-
----
-
-**¡Disfruta usando Computron!** 🚀
-
+Luis Cueva

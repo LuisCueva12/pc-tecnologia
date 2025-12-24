@@ -1,11 +1,5 @@
 # 📚 Índice de Documentación - Guía Completa
 
-## 👨‍💻 Información del Proyecto
-
-**Desarrollador y Autor:** Luis Cueva
-
-Este proyecto fue desarrollado por Luis Cueva. La documentación fue creada para facilitar el uso y mantenimiento del sistema.
-
 ---
 
 ## 🎯 Introducción

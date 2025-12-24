@@ -797,13 +797,5 @@ npx @tailwindcss/cli -i ./src/input.css -o ./dist/output.css --watch
 
 ---
 
-## 👨‍💻 Créditos
-
-**Desarrollador y Autor:** Luis Cueva
-
-Este proyecto fue desarrollado por Luis Cueva. La documentación fue creada para facilitar el uso, mantenimiento y extensión del sistema.
-
----
-
 **Última Actualización:** 2025
 
