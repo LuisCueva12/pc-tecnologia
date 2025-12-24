@@ -1,0 +1,49 @@
+{
+  "slides": [
+    {
+      "image": "./src/assets/images/banner.jpg",
+      "title": "Tecnología que",
+      "titleHighlight": "transforma",
+      "description": "Descubre la mejor selección de equipos y accesorios para llevar tu productividad al siguiente nivel.",
+      "buttons": [
+        {
+          "text": "Ver Catálogo",
+          "href": "tienda.html",
+          "primary": true
+        },
+        {
+          "text": "Explorar",
+          "href": "#featured-categories-root",
+          "primary": false
+        }
+      ]
+    },
+    {
+      "image": "./src/assets/images/banner2.jpg",
+      "title": "Ofertas",
+      "titleHighlight": "imperdibles",
+      "description": "Aprovecha descuentos increíbles en laptops, componentes y periféricos seleccionados.",
+      "buttons": [
+        {
+          "text": "Ver Ofertas",
+          "href": "tienda.html?ofertas=true",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "image": "./src/assets/images/banner3.jpg",
+      "title": "Innovación",
+      "titleHighlight": "sin límites",
+      "description": "Encuentra lo último en gadgets y tecnología de punta para mantenerte siempre actualizado.",
+      "buttons": [
+        {
+          "text": "Lo Nuevo",
+          "href": "tienda.html",
+          "primary": true
+        }
+      ]
+    }
+  ]
+}
+

@@ -1,5 +1,5 @@
 /**
- * Shopping Cart Module
+ * Módulo de Carrito de Compras
  */
 
 window.StoreCart = {
@@ -70,7 +70,7 @@ window.StoreCart = {
 
         this.isLoading = false;
         this.renderItems();
-        this.updateBadge(); // <--- Sincronización crucial añadida
+        this.updateBadge(); // Sincronización crucial añadida
     },
 
     open() {
@@ -274,6 +274,3 @@ window.StoreCart = {
     }
 };
 
-document.addEventListener('DOMContentLoaded', () => {
-    window.StoreCart.init();
-});

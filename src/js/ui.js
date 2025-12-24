@@ -13,8 +13,23 @@ window.StoreUI = {
         }
     },
 
-    renderGrid(products) {
-        const gridContainer = document.getElementById('product-grid');
+    renderGrid(products, containerId = null) {
+        // Si se especifica un contenedor, buscar el grid dentro de él
+        let gridContainer;
+        if (containerId) {
+            const container = document.getElementById(containerId);
+            gridContainer = container ? container.querySelector('#product-grid') : null;
+        } else {
+            // Buscar en shop-root primero (tienda completa)
+            const shopRoot = document.getElementById('shop-root');
+            if (shopRoot) {
+                gridContainer = shopRoot.querySelector('#product-grid');
+            } else {
+                // Fallback: buscar cualquier product-grid
+                gridContainer = document.getElementById('product-grid');
+            }
+        }
+        
         const noResults = document.getElementById('no-results');
 
         if (!gridContainer) return;
@@ -80,13 +95,20 @@ window.StoreUI = {
         const container = document.getElementById('product-detail-root');
         if (!container || !this.detailTemplate) return;
 
+        let whatsappUrl = '#';
+        if (window.WhatsAppConfig) {
+            const message = window.WhatsAppConfig.messages.productInquiry(product.name, product.price.toFixed(2));
+            whatsappUrl = window.WhatsAppConfig.generateURL(message);
+        }
+
         const html = this.detailTemplate
             .replace(/{{name}}/g, product.name)
             .replace(/{{category}}/g, product.category)
             .replace(/{{price}}/g, product.price.toFixed(2))
             .replace(/{{image}}/g, product.image)
             .replace(/{{description}}/g, product.description)
-            .replace(/{{id}}/g, product.id);
+            .replace(/{{id}}/g, product.id)
+            .replace(/{{whatsapp_url}}/g, whatsappUrl);
 
         container.innerHTML = html;
         document.title = `${product.name} - Computron`;
@@ -97,9 +119,17 @@ window.StoreUI = {
         if (!container || !this.cardTemplate) return;
 
         container.innerHTML = '';
+        
+        if (products.length === 0) {
+            container.innerHTML = '<p class="col-span-full text-center text-gray-500 py-8 font-body">No hay productos relacionados disponibles</p>';
+            return;
+        }
+
         products.forEach(product => {
             const cardHTML = this.fillCardTemplate(product);
-            container.insertAdjacentHTML('beforeend', cardHTML);
+            if (cardHTML) {
+                container.insertAdjacentHTML('beforeend', cardHTML);
+            }
         });
     }
 };

@@ -1,5 +1,5 @@
 /**
- * Hero Carousel Controller
+ * Controlador del Carrusel Hero
  */
 
 class HeroCarousel {
@@ -88,12 +88,7 @@ function initHeroCarousel() {
     }
 }
 
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => setTimeout(initHeroCarousel, 500));
-} else {
-    setTimeout(initHeroCarousel, 500);
-}
-
+// Inicialización vía evento custom desde ComponentLoader (arquitectura limpia)
 document.addEventListener('HeroLoaded', () => setTimeout(initHeroCarousel, 100));
 
 window.HeroCarousel = heroCarouselInstance;

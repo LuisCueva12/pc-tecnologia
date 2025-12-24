@@ -59,10 +59,14 @@ async function loadCategories() {
 
 window.loadCategories = loadCategories;
 
-document.addEventListener('DOMContentLoaded', () => {
-    setTimeout(() => {
-        if (document.getElementById('categories-grid')) {
-            loadCategories();
-        }
-    }, 500);
-});
+function initCategories() {
+    const grid = document.getElementById('categories-grid');
+    if (grid) {
+        loadCategories();
+        return true;
+    }
+    return false;
+}
+
+// Exportar para inicialización centralizada desde app.js
+window.initCategories = initCategories;

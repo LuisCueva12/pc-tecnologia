@@ -2,15 +2,34 @@ window.SearchPreview = (function () {
     let allProducts = [];
     let searchInput = null;
     let previewContainer = null;
+    let initialized = false;
 
     function init(products) {
         allProducts = products;
+        
+        // Intentar obtener el input de búsqueda
         searchInput = document.getElementById('global-search');
 
-        if (!searchInput) return;
+        if (!searchInput) {
+            // Si no está disponible, esperar a que el header se cargue
+            if (!initialized) {
+                document.addEventListener('HeaderLoaded', () => {
+                    setTimeout(() => {
+                        searchInput = document.getElementById('global-search');
+                        if (searchInput) {
+                            createPreviewContainer();
+                            attachEventListeners();
+                            initialized = true;
+                        }
+                    }, 100);
+                }, { once: true });
+            }
+            return;
+        }
 
         createPreviewContainer();
         attachEventListeners();
+        initialized = true;
     }
 
     function createPreviewContainer() {

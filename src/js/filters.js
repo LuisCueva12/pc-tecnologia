@@ -1,5 +1,5 @@
 /**
- * Filters Module - Business Logic
+ * Módulo de Filtros - Lógica de Negocio
  */
 
 window.StoreFilters = {
@@ -20,6 +20,11 @@ window.StoreFilters = {
 
         this.setupEventListeners(maxInventoryPrice);
         this.setupSearch();
+        
+        // Actualizar contadores iniciales
+        this.updateProductsCount(products.length);
+        this.updateCategoryCount();
+        this.updateClearFiltersButton();
     },
 
     setupEventListeners(maxPrice) {
@@ -33,6 +38,7 @@ window.StoreFilters = {
                     } else {
                         this.activeFilters.categories.delete(value);
                     }
+                    this.updateCategoryCount();
                     this.applyFilters();
                 }
             });
@@ -40,21 +46,61 @@ window.StoreFilters = {
 
         const priceRange = document.getElementById('price-range');
         const priceDisplay = document.getElementById('price-display');
+        const priceMaxDisplay = document.getElementById('price-max-display');
+        const resetPriceBtn = document.getElementById('reset-price');
 
         if (priceRange && priceDisplay) {
             priceRange.max = maxPrice;
             priceRange.value = maxPrice;
-            priceDisplay.textContent = `S/ ${maxPrice}`;
+            const formattedMax = maxPrice.toLocaleString('es-PE', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+            priceDisplay.textContent = `S/ ${formattedMax}`;
+            if (priceMaxDisplay) {
+                priceMaxDisplay.textContent = `S/ ${formattedMax}`;
+            }
+            
+            // Actualizar precio mínimo si existe
+            const priceMin = document.getElementById('price-min');
+            if (priceMin) {
+                priceMin.textContent = 'S/ 0';
+            }
 
             priceRange.addEventListener('input', (e) => {
                 const value = parseFloat(e.target.value);
                 this.activeFilters.maxPrice = value;
-                priceDisplay.textContent = `S/ ${value}`;
+                const formatted = value.toLocaleString('es-PE', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+                priceDisplay.textContent = `S/ ${formatted}`;
+                
+                // Mostrar botón de resetear si el precio cambió
+                if (resetPriceBtn && value < maxPrice) {
+                    resetPriceBtn.classList.remove('hidden');
+                } else if (resetPriceBtn) {
+                    resetPriceBtn.classList.add('hidden');
+                }
+                
                 this.applyFilters();
             });
         }
 
+        // Botón resetear precio
+        if (resetPriceBtn) {
+            resetPriceBtn.addEventListener('click', () => {
+                if (priceRange) {
+                    priceRange.value = maxPrice;
+                    this.activeFilters.maxPrice = maxPrice;
+                    const formatted = maxPrice.toLocaleString('es-PE', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+                    if (priceDisplay) priceDisplay.textContent = `S/ ${formatted}`;
+                    resetPriceBtn.classList.add('hidden');
+                    this.applyFilters();
+                }
+            });
+        }
+
+        // Botones limpiar filtros
         document.getElementById('clear-filters')?.addEventListener('click', () => {
+            this.resetFilters(maxPrice);
+        });
+
+        document.getElementById('clear-filters-btn')?.addEventListener('click', () => {
             this.resetFilters(maxPrice);
         });
     },
@@ -78,21 +124,68 @@ window.StoreFilters = {
     resetFilters(originalMaxPrice) {
         this.activeFilters.categories.clear();
         document.querySelectorAll('.category-checkbox').forEach(cb => cb.checked = false);
+        this.updateCategoryCount();
 
         this.activeFilters.maxPrice = originalMaxPrice;
         const priceRange = document.getElementById('price-range');
+        const priceDisplay = document.getElementById('price-display');
+        const priceMaxDisplay = document.getElementById('price-max-display');
+        const resetPriceBtn = document.getElementById('reset-price');
+        
         if (priceRange) {
             priceRange.value = originalMaxPrice;
-            document.getElementById('price-display').textContent = `S/ ${originalMaxPrice}`;
+            const formatted = originalMaxPrice.toLocaleString('es-PE', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+            if (priceDisplay) priceDisplay.textContent = `S/ ${formatted}`;
+            if (priceMaxDisplay) priceMaxDisplay.textContent = `S/ ${formatted}`;
+            if (resetPriceBtn) resetPriceBtn.classList.add('hidden');
         }
 
         this.activeFilters.searchQuery = '';
-        ['global-search', 'mobile-search'].forEach(id => {
+        const shopSearch = document.getElementById('shop-search');
+        if (shopSearch) shopSearch.value = '';
+        
+        ['global-search', 'mobile-search-input'].forEach(id => {
             const el = document.getElementById(id);
             if (el) el.value = '';
         });
 
         this.applyFilters();
+    },
+
+    updateCategoryCount() {
+        const countEl = document.getElementById('categories-count');
+        const count = this.activeFilters.categories.size;
+        if (countEl) {
+            if (count > 0) {
+                countEl.textContent = `(${count} seleccionada${count > 1 ? 's' : ''})`;
+                countEl.classList.remove('hidden');
+            } else {
+                countEl.classList.add('hidden');
+            }
+        }
+    },
+
+    updateProductsCount(count) {
+        const countEl = document.getElementById('products-count');
+        if (countEl) {
+            countEl.textContent = `${count} producto${count !== 1 ? 's' : ''}`;
+        }
+    },
+
+    updateClearFiltersButton() {
+        const clearBtn = document.getElementById('clear-filters-btn');
+        const hasActiveFilters = 
+            this.activeFilters.categories.size > 0 ||
+            this.activeFilters.maxPrice < Math.max(...this.allProducts.map(p => p.price)) ||
+            this.activeFilters.searchQuery.trim() !== '';
+
+        if (clearBtn) {
+            if (hasActiveFilters) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+        }
     },
 
     applyFilters() {
@@ -109,6 +202,9 @@ window.StoreFilters = {
 
             return passCategory && passPrice && passSearch;
         });
+
+        this.updateProductsCount(filtered.length);
+        this.updateClearFiltersButton();
 
         if (this.onUpdate) this.onUpdate(filtered);
     },

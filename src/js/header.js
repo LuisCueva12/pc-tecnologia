@@ -1,72 +1,78 @@
-/**
- * Header Controller
- * Handles Mobile Menu, Mobile Search Toggle, and Sticky Navigation
- */
+window.MobileMenu = {
+    open() {
+        const wrapper = document.getElementById('mobile-menu-wrapper');
+        const backdrop = document.getElementById('mobile-menu-backdrop');
+        const panel = document.getElementById('mobile-menu-panel');
 
-document.addEventListener('DOMContentLoaded', () => {
+        if (wrapper && backdrop && panel) {
+            wrapper.classList.remove('pointer-events-none');
+            backdrop.classList.remove('pointer-events-none', 'opacity-0');
+            document.body.style.overflow = 'hidden';
+            requestAnimationFrame(() => {
+                panel.classList.remove('translate-x-full');
+            });
+        }
+    },
 
-    // --- Mobile Menu Logic ---
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const closeMobileMenuBtn = document.getElementById('close-mobile-menu');
-    const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
-    const mobileMenuSidebar = document.getElementById('mobile-menu-sidebar');
-    const body = document.body;
+    close() {
+        const wrapper = document.getElementById('mobile-menu-wrapper');
+        const backdrop = document.getElementById('mobile-menu-backdrop');
+        const panel = document.getElementById('mobile-menu-panel');
 
-    function openMenu() {
-        if (!mobileMenuOverlay || !mobileMenuSidebar) return;
-        mobileMenuOverlay.classList.remove('hidden');
-        // Force reflow for transition
-        void mobileMenuOverlay.offsetWidth;
-        mobileMenuOverlay.classList.remove('opacity-0');
+        if (wrapper && backdrop && panel) {
+            panel.classList.add('translate-x-full');
+            backdrop.classList.add('opacity-0');
+            document.body.style.overflow = '';
+            setTimeout(() => {
+                wrapper.classList.add('pointer-events-none');
+                backdrop.classList.add('pointer-events-none');
+            }, 300);
+        }
+    },
 
-        mobileMenuSidebar.classList.remove('translate-x-full');
-        body.style.overflow = 'hidden'; // Prevent background scrolling
+    toggle() {
+        const panel = document.getElementById('mobile-menu-panel');
+        if (!panel) return;
+
+        const isOpen = !panel.classList.contains('translate-x-full');
+        if (isOpen) {
+            this.close();
+        } else {
+            this.open();
+        }
     }
+};
 
-    function closeMenu() {
-        if (!mobileMenuOverlay || !mobileMenuSidebar) return;
-        mobileMenuOverlay.classList.add('opacity-0');
-        mobileMenuSidebar.classList.add('translate-x-full');
+function initHeader() {
+    const searchToggle = document.getElementById('mobile-search-toggle');
+    const searchBar = document.getElementById('mobile-search-bar');
+    const searchInput = document.getElementById('mobile-search-input');
+    const navbar = document.getElementById('navbar');
 
-        setTimeout(() => {
-            mobileMenuOverlay.classList.add('hidden');
-            body.style.overflow = '';
-        }, 300);
-    }
-
-    if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openMenu);
-    if (closeMobileMenuBtn) closeMobileMenuBtn.addEventListener('click', closeMenu);
-    if (mobileMenuOverlay) mobileMenuOverlay.addEventListener('click', closeMenu);
-
-
-    // --- Mobile Search Toggle ---
-    const mobileSearchToggle = document.getElementById('mobile-search-toggle');
-    const mobileSearchBar = document.getElementById('mobile-search-bar');
-    const mobileSearchInput = document.getElementById('mobile-search-input');
-
-    if (mobileSearchToggle && mobileSearchBar) {
-        mobileSearchToggle.addEventListener('click', () => {
-            mobileSearchBar.classList.toggle('hidden');
-            if (!mobileSearchBar.classList.contains('hidden') && mobileSearchInput) {
-                mobileSearchInput.focus();
+    if (searchToggle && searchBar) {
+        searchToggle.addEventListener('click', () => {
+            searchBar.classList.toggle('hidden');
+            if (!searchBar.classList.contains('hidden') && searchInput) {
+                setTimeout(() => searchInput.focus(), 100);
             }
         });
     }
-
-
-    // --- Sticky Header Effect ---
-    const navbar = document.getElementById('navbar');
 
     if (navbar) {
         window.addEventListener('scroll', () => {
             if (window.scrollY > 10) {
                 navbar.classList.add('shadow-md');
-                navbar.classList.add('py-0');
             } else {
                 navbar.classList.remove('shadow-md');
-                navbar.classList.remove('py-0');
             }
         });
     }
+}
 
+document.addEventListener('HeaderLoaded', () => {
+    requestAnimationFrame(() => {
+        requestAnimationFrame(initHeader);
+    });
 });
+
+window.initHeader = initHeader;

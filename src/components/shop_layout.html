@@ -19,10 +19,15 @@
         </div>
 
         <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
-            <h3 class="font-body font-bold text-gray-900 mb-4 border-b border-gray-100 pb-2">
-                Categorías
-            </h3>
-            <div id="category-filters" class="space-y-2">
+            <div class="flex items-center justify-between mb-4 border-b border-gray-100 pb-2">
+                <h3 class="font-body font-bold text-gray-900">
+                    Categorías
+                </h3>
+                <span id="categories-count" class="text-xs text-gray-500 font-body hidden">
+                    (0 seleccionadas)
+                </span>
+            </div>
+            <div id="category-filters" class="space-y-2 max-h-[300px] overflow-y-auto pr-2">
                 <div class="animate-pulse space-y-2">
                     <div class="h-4 bg-gray-200 rounded w-3/4"></div>
                     <div class="h-4 bg-gray-200 rounded w-1/2"></div>
@@ -32,15 +37,24 @@
         </div>
 
         <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
-            <h3 class="font-body font-bold text-gray-900 mb-4 border-b border-gray-100 pb-2">
-                Rango de Precio
-            </h3>
+            <div class="flex items-center justify-between mb-4 border-b border-gray-100 pb-2">
+                <h3 class="font-body font-bold text-gray-900">
+                    Rango de Precio
+                </h3>
+                <button id="reset-price" class="text-xs text-[#351A81] hover:text-[#4a24b3] font-medium hidden transition-colors font-body">
+                    Resetear
+                </button>
+            </div>
             <div class="space-y-4">
+                <div class="flex items-center gap-2 text-xs text-gray-500 font-body">
+                    <span id="price-min">S/ 0</span>
+                    <span class="flex-1 border-t border-dashed border-gray-300"></span>
+                    <span id="price-max-display" class="font-semibold text-gray-700">S/ Máx</span>
+                </div>
                 <input type="range" id="price-range" min="0" max="20000" step="10"
                     class="w-full accent-[#351A81] cursor-pointer">
-                <div class="flex justify-between text-sm font-body text-gray-600">
-                    <span>S/ 0</span>
-                    <span id="price-display" class="font-bold text-[#351A81]">S/ Max</span>
+                <div class="flex justify-center">
+                    <span id="price-display" class="text-lg font-bold text-[#351A81] font-body">S/ Máx</span>
                 </div>
             </div>
         </div>
@@ -48,15 +62,35 @@
     </aside>
 
     <div class="flex-1">
-        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 min-h-[500px]">
+        <!-- Barra de resultados y filtros activos -->
+        <div class="mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-gray-200">
+            <div class="flex items-center gap-3">
+                <h3 class="text-lg font-bold text-gray-900 font-body">
+                    Productos
+                </h3>
+                <span id="products-count" class="text-sm text-gray-500 font-body bg-gray-100 px-3 py-1 rounded-full">
+                    Cargando...
+                </span>
+            </div>
+            <button id="clear-filters-btn" class="hidden text-sm text-[#351A81] hover:text-[#4a24b3] font-medium underline underline-offset-4 transition-colors font-body">
+                Limpiar todos los filtros
+            </button>
+        </div>
+
+        <div id="product-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 min-h-[500px]">
             <div class="col-span-full flex flex-col justify-center items-center h-64 text-gray-400">
                 <div class="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#351A81] mb-4"></div>
                 <p class="text-sm font-body">Cargando productos...</p>
             </div>
         </div>
         <div id="no-results" class="hidden text-center py-12">
+            <svg class="w-16 h-16 text-gray-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
             <p class="text-xl text-gray-400 font-bold mb-2 font-body">No encontramos productos con esos filtros.</p>
-            <button id="clear-filters" class="text-[#351A81] underline hover:text-purple-700 font-body">Limpiar Filtros</button>
+            <button id="clear-filters" class="text-[#351A81] hover:text-[#4a24b3] underline font-medium font-body transition-colors">
+                Limpiar Filtros
+            </button>
         </div>
     </div>
 

@@ -1,0 +1,53 @@
+{
+  "title": "Explora las categorías",
+  "buttonText": "Ver más",
+  "buttonLink": "tienda.html",
+  "categories": [
+    {
+      "name": "Teclados",
+      "image": "./src/assets/productos/TECLADOS/teclado-1x1.jpg",
+      "link": "tienda.html?categoria=Teclados"
+    },
+    {
+      "name": "Mouse",
+      "image": "./src/assets/productos/MOUSE/logitech rojo-1x1.jpg",
+      "link": "tienda.html?categoria=Mouse"
+    },
+    {
+      "name": "USB",
+      "image": "./src/assets/productos/USB/16 GB ACER-1x1.jpg",
+      "link": "tienda.html?categoria=USB"
+    },
+    {
+      "name": "Cables",
+      "image": "./src/assets/productos/CABLES/CABLE DE PODER IMPRESORA-1x1.png",
+      "link": "tienda.html?categoria=Cables"
+    },
+    {
+      "name": "Tintas",
+      "image": "./src/assets/productos/TINTAS/664 tintas kit-1x1.jpg",
+      "link": "tienda.html?categoria=Tintas"
+    },
+    {
+      "name": "Kit Limpieza",
+      "image": "./src/assets/productos/KIT LIMPIEZA/limpiador-de-pantalla-itec-100ml-71605-default-1-1x1.jpg",
+      "link": "tienda.html?categoria=Kit Limpieza"
+    },
+    {
+      "name": "Adaptadores",
+      "image": "./src/assets/productos/ADAPTADORES/ADAPTADOR ETHERNET USB A RJ45-1x1.jpg",
+      "link": "tienda.html?categoria=Adaptadores"
+    },
+    {
+      "name": "Protectores",
+      "image": "./src/assets/productos/PROTECTORES/PROTECTOR PANTALLA 15.6-1x1.jpg",
+      "link": "tienda.html?categoria=Protectores"
+    },
+    {
+      "name": "Case Discos",
+      "image": "./src/assets/productos/CASE DISCOS/CASE DISCO SOLIDO SSD , ADAPTADOR M2-1x1.jpg",
+      "link": "tienda.html?categoria=Case Discos"
+    }
+  ]
+}
+

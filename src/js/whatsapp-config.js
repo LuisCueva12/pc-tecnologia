@@ -1,5 +1,5 @@
 /**
- * WhatsApp Configuration
+ * Configuración de WhatsApp
  */
 
 const WHATSAPP_CONFIG = {
